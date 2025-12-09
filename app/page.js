@@ -8,7 +8,7 @@ export default function Home() {
         <h3>Variant: PRISTINE</h3>
         <p><strong>Git URL Dependency:</strong></p>
         <pre style={{ background: '#f0f0f0', padding: '0.5rem', borderRadius: '4px', overflow: 'auto' }}>
-"dummy-git-dep": "github:react2shell-repo-menagerie/main#path:dependencies/next-15-1-9"
+"dummy-git-dep": "git+https://github.com/react2shell-repo-menagerie/main.git#path:dependencies/next-15-1-9"
         </pre>
         <p>This package depends on <code>next@15.1.9</code> (safe).</p>
       </div>
@@ -17,7 +17,7 @@ export default function Home() {
         <h3>Test Scenario:</h3>
         <p><strong>Transitive Next.js dependency via Git URL package</strong></p>
         <ul>
-          <li>Dependency: <code>github:react2shell-repo-menagerie/main#path:dependencies/next-15-1-9</code></li>
+          <li>Dependency: <code>git+https://github.com/react2shell-repo-menagerie/main.git#path:dependencies/next-15-1-9</code></li>
           <li>This git package has <code>next@15.1.9</code> in its dependencies</li>
           <li>Scanner must analyze dependencies of git URL packages</li>
         </ul>

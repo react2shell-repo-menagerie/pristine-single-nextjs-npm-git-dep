@@ -14,7 +14,7 @@ in packages installed via Git URL dependencies.
 ```json
 {
   "dependencies": {
-    "dummy-git-dep": "github:react2shell-repo-menagerie/main#path:dependencies/next-15-1-9"
+    "dummy-git-dep": "git+https://github.com/react2shell-repo-menagerie/main.git#path:dependencies/next-15-1-9"
   }
 }
 ```

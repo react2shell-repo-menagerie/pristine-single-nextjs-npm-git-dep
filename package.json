@@ -10,7 +10,7 @@
     "fix": "npx fix-react2shell-next --json"
   },
   "dependencies": {
-    "dummy-git-dep": "github:react2shell-repo-menagerie/main#path:dependencies/next-15-1-9",
+    "dummy-git-dep": "git+https://github.com/react2shell-repo-menagerie/main.git#path:dependencies/next-15-1-9",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }
