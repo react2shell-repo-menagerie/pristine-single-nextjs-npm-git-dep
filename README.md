@@ -1,23 +1,25 @@
 # single-nextjs-npm-git-dep - PRISTINE
 
-This project contains pristine versions using regular npm version specifiers.
+This project uses a Git URL dependency that brings in a safe Next.js version.
 
 ## Project Type
-Next.js app with Git URL dependency (github:vercel/next.js#tag) - scanner gap test
+Next.js app with Git URL dependency pointing to package with vulnerable next - scanner gap test
 
 ## Test Scenario
 
-This test case verifies that vulnerability scanners can parse and check
-Git URL dependencies like `github:owner/repo#tag`.
+This test case verifies that vulnerability scanners can detect vulnerabilities
+in packages installed via Git URL dependencies.
 
-### Git URL Dependency (CVE variant)
+### Git URL Dependency
 ```json
 {
   "dependencies": {
-    "next": "github:vercel/next.js#v15.1.0"
+    "dummy-git-dep": "github:react2shell-repo-menagerie/main#path:dependencies/next-15-1-9"
   }
 }
 ```
+
+The `dummy-git-dep` package has `next@15.1.9` in its dependencies.
 
 ## Why This Matters
 
@@ -27,38 +29,33 @@ Git URL dependencies are used for:
 - Pinning to specific commits
 - Avoiding npm registry (air-gapped environments)
 
-If scanners can't parse Git URLs, vulnerabilities in these dependencies go undetected.
+If scanners can't analyze Git URL dependencies, vulnerabilities in their
+transitive dependencies go undetected.
 
 ## Git URL Formats
 
 npm supports these formats:
+- `github:owner/repo#path:subdir` (subdirectory)
 - `github:owner/repo#tag` (shorthand)
 - `git+https://github.com/owner/repo.git#tag`
-- `git+ssh://git@github.com/owner/repo.git#tag`
-- `git://github.com/owner/repo.git#tag`
-
-The `#tag` can be:
-- A Git tag (e.g., `v15.1.0`)
-- A branch name (e.g., `main`)
-- A commit SHA (e.g., `abc1234`)
 
 ## Expected Scanner Behavior
 
 ### Detection Phase
-- Should parse Git URL and extract ref (tag/branch/commit)
-- Should resolve tag `v15.1.0` to version 15.1.0
-- Should flag as vulnerable
+- Should fetch/clone the git dependency
+- Should analyze the package.json of the git dep
+- Should detect vulnerable transitive dependencies (next@15.1.0)
 
 ### Fix Phase
-- Should update Git URL to use safe tag (e.g., `#v15.1.9`)
-- Or recommend switching to npm registry version
+- Should recommend using npm overrides to patch transitive deps
+- Or flag that the git dep itself needs updating
 
 ## Known Limitations
 
-Most scanners mark Git URLs as "unparseable" because:
-1. Resolving tags to versions requires git/API access
-2. Commit SHAs don't map to versions
-3. Private repos need authentication
+Most scanners skip Git URL dependencies because:
+1. Requires network access to fetch the repo
+2. Adds complexity to dependency resolution
+3. May need authentication for private repos
 
 This test documents that gap.
 
@@ -79,12 +76,8 @@ npm run fix
 ## Setup
 
 ```bash
-npm install  # May take longer due to Git clone
+npm install
 npm run dev
 ```
 
 Then open [http://localhost:3000](http://localhost:3000) with your browser.
-
-## Note
-
-The CVE variant install may be slow as it clones the Next.js repo from GitHub.

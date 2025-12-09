@@ -6,18 +6,20 @@ export default function Home() {
 
       <div style={{ marginTop: '2rem', padding: '1rem', background: '#d4edda', borderRadius: '4px' }}>
         <h3>Variant: PRISTINE</h3>
-        
-        <p>This variant uses a regular npm version specifier (15.1.9).</p>
-        
+        <p><strong>Git URL Dependency:</strong></p>
+        <pre style={{ background: '#f0f0f0', padding: '0.5rem', borderRadius: '4px', overflow: 'auto' }}>
+"dummy-git-dep": "github:react2shell-repo-menagerie/main#path:dependencies/next-15-1-9"
+        </pre>
+        <p>This package depends on <code>next@15.1.9</code> (safe).</p>
       </div>
 
       <div style={{ marginTop: '2rem', padding: '1rem', background: '#fff3cd', borderRadius: '4px' }}>
         <h3>Test Scenario:</h3>
-        <p><strong>Next.js specified as Git URL with vulnerable tag</strong></p>
+        <p><strong>Transitive Next.js dependency via Git URL package</strong></p>
         <ul>
-          <li>Dependency: <code>github:vercel/next.js#v15.1.0</code></li>
-          <li>Scanner must parse the Git URL and extract the tag</li>
-          <li>Tag <code>v15.1.0</code> maps to version 15.1.0 (vulnerable)</li>
+          <li>Dependency: <code>github:react2shell-repo-menagerie/main#path:dependencies/next-15-1-9</code></li>
+          <li>This git package has <code>next@15.1.9</code> in its dependencies</li>
+          <li>Scanner must analyze dependencies of git URL packages</li>
         </ul>
       </div>
 
@@ -25,22 +27,21 @@ export default function Home() {
         <h3>Git URL Formats:</h3>
         <p>npm supports several Git URL formats:</p>
         <ul>
+          <li><code>github:owner/repo#path:subdir</code></li>
           <li><code>github:owner/repo#tag</code></li>
           <li><code>git+https://github.com/owner/repo.git#tag</code></li>
-          <li><code>git+ssh://git@github.com/owner/repo.git#tag</code></li>
-          <li><code>git://github.com/owner/repo.git#tag</code></li>
         </ul>
         <p>
-          <strong>Expected Scanner Behavior:</strong> Should parse Git URL, extract
-          tag/commit/branch, and resolve to a version for vulnerability checking.
+          <strong>Expected Scanner Behavior:</strong> Should fetch/clone the git dep,
+          analyze its package.json, and check for vulnerable dependencies.
         </p>
       </div>
 
       <div style={{ marginTop: '2rem', padding: '1rem', background: '#f8d7da', borderRadius: '4px' }}>
         <h3>Known Limitation:</h3>
         <p>
-          Most vulnerability scanners mark Git URL dependencies as "unparseable"
-          and skip them entirely. This test documents that gap.
+          Most vulnerability scanners skip Git URL dependencies entirely.
+          This test documents that gap.
         </p>
       </div>
 
